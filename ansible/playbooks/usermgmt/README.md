@@ -9,6 +9,8 @@ Before executing the playbook, change directory to the parent of the `playbooks`
 
 Define the variables `userglob` and/or `groupglob` by assigning a YAML file path or a glob expression that expands to YAML paths. The expansion is carried out by the [Python glob module][python-glob]. The file format is described below.
 
+The [unfinished bastion account deletion draft](tasks/delete-user-bastion.yml.example) is preserved as a reference file.
+
 ## File format
 
 ### User files

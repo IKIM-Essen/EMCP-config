@@ -6,11 +6,11 @@
 - name: Clean up bootstrap manifests
   delegate_to: "127.0.0.1"
   ansible.builtin.file:
-    path: "{{ bootstrap_manifests['path'] }}"
+    path: "{{ rke2_prep_bootstrap_manifests['path'] }}"
     state: absent
 
 - name: Clean up post-install manifests
   delegate_to: "127.0.0.1"
   ansible.builtin.file:
-    path: "{{ postinstall_manifests['path'] }}"
+    path: "{{ rke2_prep_postinstall_manifests['path'] }}"
     state: absent

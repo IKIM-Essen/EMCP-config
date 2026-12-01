@@ -6,18 +6,18 @@
       - --version
   changed_when: false
   failed_when: false
-  register: conda_version_cmd
+  register: mambaforge_conda_version_cmd
 
 # If this task doesn't run, it leaves mambaforge_same_as_target undefined,
 # which means that conda was not detected in the installation directory.
 - name: Determine whether the existing installation is already at the target version
   ansible.builtin.set_fact:
-    mambaforge_same_as_target: "{{ conda_version_cmd['stdout'] == 'conda ' ~ mambaforge_conda_version }}"
+    mambaforge_same_as_target: "{{ mambaforge_conda_version_cmd['stdout'] == 'conda ' ~ mambaforge_conda_version }}"
   when:
-    - conda_version_cmd['rc'] is defined
-    - conda_version_cmd['rc'] == 0
-    - conda_version_cmd['stdout'] is defined
-    - conda_version_cmd['stdout'] != ''
+    - mambaforge_conda_version_cmd['rc'] is defined
+    - mambaforge_conda_version_cmd['rc'] == 0
+    - mambaforge_conda_version_cmd['stdout'] is defined
+    - mambaforge_conda_version_cmd['stdout'] != ''
 
 - name: Download the installation script
   ansible.builtin.get_url:

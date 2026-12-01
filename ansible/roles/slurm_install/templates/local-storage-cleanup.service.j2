@@ -9,7 +9,7 @@ ConditionPathExists={{ globaldir }}
 
 [Service]
 Type=oneshot
-ExecStart="{{ slurm_cleanup_shell_script }}"
+ExecStart="{{ slurm_install_cleanup_shell_script }}"
 
 [Install]
 WantedBy=multi-user.target

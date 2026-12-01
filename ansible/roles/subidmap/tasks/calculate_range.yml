@@ -58,12 +58,12 @@
 # of users defined by mappable_users_cap.
 - name: Find a suitable value for the last subordinate ID
   ansible.builtin.set_fact:
-    subidmap_subid_stop: "{{ subidmap_subid_start | int + mappable_users_cap * subid_step }}"
+    subidmap_subid_stop: "{{ subidmap_subid_start | int + mappable_users_cap * subidmap_step }}"
   when: subidmap_subid_start is defined
 
 - name: Make sure that the last subordinate ID does not overflow
   ansible.builtin.set_fact:
-    subidmap_subid_stop: "{{ subid_cap }}"
+    subidmap_subid_stop: "{{ subidmap_cap }}"
   when:
     - subidmap_subid_stop is defined
-    - subidmap_subid_stop|int > subid_cap
+    - subidmap_subid_stop|int > subidmap_cap

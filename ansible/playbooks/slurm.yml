@@ -5,4 +5,5 @@
   roles:
     - role: munge
     - role: slurm_install
-      slurmd_upgrade: false
+      # This uses the role's existing upgrade input.
+      slurmd_upgrade: false  # noqa: var-naming[no-role-prefix]

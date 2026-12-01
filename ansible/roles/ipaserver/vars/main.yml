@@ -1,10 +1,11 @@
 ---
-server_options_filename: ipa-server-install-options
-server_options_path: "{{ ipa_storage }}/{{ server_options_filename }}"
-server_service_name: freeipa-server
-server_container_name: "{{ server_service_name }}-container"
+# Keep the variable names used by the IKIM FreeIPA inventory.
+server_options_filename: ipa-server-install-options  # noqa: var-naming[no-role-prefix]
+server_options_path: "{{ ipa_storage }}/{{ server_options_filename }}"  # noqa: var-naming[no-role-prefix]
+server_service_name: freeipa-server  # noqa: var-naming[no-role-prefix]
+ipaserver_container_name: "{{ server_service_name }}-container"
 
-ipa_server_ports:
+ipa_server_ports:  # noqa: var-naming[no-role-prefix]
   # HTTP/HTTPS
   - "80/tcp"
   - "443/tcp"
@@ -17,4 +18,4 @@ ipa_server_ports:
   - "464/tcp"
   - "464/udp"
 
-resolvectl_regex: "Link.+\\((.+)\\): yes"
+resolvectl_regex: "Link.+\\((.+)\\): yes"  # noqa: var-naming[no-role-prefix]

@@ -1,7 +1,7 @@
 ---
 - name: Loop through the network interfaces to find the current main one
   ansible.builtin.set_fact:
-    set_default_gw_main_interface: "{{ rke2_prep_nic }}"
+    rke2_prep_default_gateway_interface: "{{ rke2_prep_nic }}"
   loop: "{{ ansible_interfaces }}"
   loop_control:
     loop_var: rke2_prep_nic

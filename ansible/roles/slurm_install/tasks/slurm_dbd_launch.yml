@@ -2,7 +2,7 @@
 - name: Add the main configuration file
   ansible.builtin.template:
     src: slurmdbd.conf.j2
-    dest: "{{ slurmdbd_config_dir }}/slurmdbd.conf"
+    dest: "{{ slurm_install_dbd_config_dir }}/slurmdbd.conf"
     owner: "{{ slurm_user_name }}"
     group: "{{ slurm_user_name }}"
     mode: "0600"

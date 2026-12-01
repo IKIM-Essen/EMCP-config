@@ -36,5 +36,5 @@
 - name: restart cleanup timer
   become: true
   ansible.builtin.systemd:
-    name: "{{ slurm_cleanup_systemd_unit_name }}.timer"
+    name: "{{ slurm_install_cleanup_systemd_unit_name }}.timer"
     state: restarted

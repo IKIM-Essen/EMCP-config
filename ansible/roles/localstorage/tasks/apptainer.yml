@@ -11,7 +11,7 @@
       - --get
       - bind path
   changed_when: false
-  register: apptainer_config_get_cmd
+  register: localstorage_apptainer_config_get_cmd
   when: "'apptainer' in ansible_facts['packages']"
 
 - name: Mount the specified path automatically in Apptainer containers
@@ -23,5 +23,5 @@
       - --set
       - bind path
       - "{{ apptainer_bind_path }}"
-  changed_when: apptainer_bind_path not in (apptainer_config_get_cmd['stdout'] | split(','))
-  when: apptainer_config_get_cmd['stdout'] is defined
+  changed_when: apptainer_bind_path not in (localstorage_apptainer_config_get_cmd['stdout'] | split(','))
+  when: localstorage_apptainer_config_get_cmd['stdout'] is defined

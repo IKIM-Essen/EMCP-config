@@ -2,7 +2,7 @@
 - name: Add the cgroup configuration file
   ansible.builtin.copy:
     src: cgroup.conf
-    dest: "{{ slurmd_config_dir }}/cgroup.conf"
+    dest: "{{ slurm_install_worker_config_dir }}/cgroup.conf"
     owner: root
     group: root
     mode: "0644"
@@ -11,7 +11,7 @@
 - name: Add the GPU configuration file
   ansible.builtin.template:
     src: gres.conf.j2
-    dest: "{{ slurmd_config_dir }}/gres.conf"
+    dest: "{{ slurm_install_worker_config_dir }}/gres.conf"
     owner: root
     group: root
     mode: "0644"
@@ -23,7 +23,7 @@
 - name: Add the main configuration file
   ansible.builtin.template:
     src: slurm.conf.j2
-    dest: "{{ slurmd_config_dir }}/slurm.conf"
+    dest: "{{ slurm_install_worker_config_dir }}/slurm.conf"
     owner: "{{ slurmd_user_name }}"
     group: "{{ slurmd_user_name }}"
     mode: "0644"
@@ -48,14 +48,14 @@
 - name: Copy the top-level epilog script
   ansible.builtin.copy:
     src: epilog.sh
-    dest: "{{ slurmd_config_dir }}/epilog.sh"
+    dest: "{{ slurm_install_worker_config_dir }}/epilog.sh"
     owner: "{{ slurmd_user_name }}"
     group: "{{ slurmd_user_name }}"
     mode: "0755"
 
 - name: Create the epilog script directory
   ansible.builtin.file:
-    path: "{{ slurmd_config_dir }}/epilog.d"
+    path: "{{ slurm_install_worker_config_dir }}/epilog.d"
     state: directory
     owner: "{{ slurmd_user_name }}"
     group: "{{ slurmd_user_name }}"
@@ -64,7 +64,7 @@
 - name: Copy the GPU epilog script
   ansible.builtin.copy:
     src: 99-gpu-last-job-cleanup
-    dest: "{{ slurmd_config_dir }}/epilog.d/99-gpu-last-job-cleanup"
+    dest: "{{ slurm_install_worker_config_dir }}/epilog.d/99-gpu-last-job-cleanup"
     owner: "{{ slurmd_user_name }}"
     group: "{{ slurmd_user_name }}"
     mode: "0755"

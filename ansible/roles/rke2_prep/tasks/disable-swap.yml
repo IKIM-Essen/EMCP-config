@@ -1,7 +1,7 @@
 ---
 - name: Check if swap is enabled
   ansible.builtin.command: cat /proc/swaps
-  register: rke2_proc_swap
+  register: rke2_prep_proc_swap
   changed_when: false
 
 - name: Get the swap systemd unit
@@ -10,14 +10,14 @@
     cmd: |
       set -o pipefail
       systemctl --type swap --all --no-page | grep swap | awk '{print $1}'
-  register: rke2_swap_systemd_unit
+  register: rke2_prep_swap_systemd_unit
   changed_when: false
-  failed_when: rke2_swap_systemd_unit['rc'] > 1
+  failed_when: rke2_prep_swap_systemd_unit['rc'] > 1
 
 - name: If swap is enabled, disable it for the current session
   ansible.builtin.command: swapoff -a
   changed_when: true
-  when: rke2_proc_swap['stdout_lines'] | length > 1
+  when: rke2_prep_proc_swap['stdout_lines'] | length > 1
 
 - name: Comment out the swap line in /etc/fstab
   ansible.builtin.replace:
@@ -27,7 +27,7 @@
 
 - name: Mask the swap unit file
   ansible.builtin.systemd:
-    name: "{{ rke2_swap_systemd_unit['stdout'] }}"
+    name: "{{ rke2_prep_swap_systemd_unit['stdout'] }}"
     masked: true
     state: stopped
-  when: rke2_swap_systemd_unit['stdout']
+  when: rke2_prep_swap_systemd_unit['stdout']

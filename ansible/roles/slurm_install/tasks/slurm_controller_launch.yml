@@ -2,7 +2,7 @@
 - name: Add the main configuration file
   ansible.builtin.template:
     src: slurm.conf.j2
-    dest: "{{ slurmctld_config_dir }}/slurm.conf"
+    dest: "{{ slurm_install_controller_config_dir }}/slurm.conf"
     owner: "{{ slurm_user_name }}"
     group: "{{ slurm_user_name }}"
     mode: "0644"

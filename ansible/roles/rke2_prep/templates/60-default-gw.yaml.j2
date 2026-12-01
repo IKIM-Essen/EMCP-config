@@ -1,6 +1,6 @@
 network:
   ethernets:
-    {{ set_default_gw_main_interface }}:
+    {{ rke2_prep_default_gateway_interface }}:
       routes:
         - to: default
           via: {{ default_gw }}
