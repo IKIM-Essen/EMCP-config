@@ -11,6 +11,7 @@ roles:
     version: c5cb5cbfec7739f4ac2c0a4c9737202662e2ea04 # v1.2.4
 
 collections:
+  - ansible.posix
   - ansible.utils
   - community.general
   - freeipa.ansible_freeipa
