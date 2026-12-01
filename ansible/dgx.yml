@@ -1,5 +1,6 @@
 ---
-- hosts: dgx
+- name: Configure DGX system timers and developer tools
+  hosts: dgx
   remote_user: ubuntu
   roles:
     - systemd_timers

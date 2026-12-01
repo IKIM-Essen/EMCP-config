@@ -1,13 +1,16 @@
 ---
-- hosts: all
+- name: Set the system time zone
+  hosts: all
   roles:
     - timezone
 
-- hosts: all:!origin
+- name: Configure NTP clients
+  hosts: all:!origin
   roles:
     - ntpclient
 
-- hosts: k8s
+- name: Configure Kubernetes hosts
+  hosts: k8s
   become: true
   ignore_errors: true
   gather_facts: true
@@ -21,7 +24,8 @@
     - security
     - proxies
 
-- hosts: infra
+- name: Configure infrastructure servers
+  hosts: infra
   become: true
   ignore_errors: true
   gather_facts: true
@@ -30,7 +34,8 @@
     - docker
     - security
 
-- hosts: server
+- name: Apply server security settings
+  hosts: server
   become: true
   ignore_errors: true
   gather_facts: true
@@ -38,7 +43,8 @@
   roles:
     - security
 
-- hosts: cpu
+- name: Configure CPU cluster hosts
+  hosts: cpu
   become: true
   gather_facts: true
   environment: "{{ proxy_env | default({}) }}"
@@ -58,7 +64,8 @@
     - apptainer
     - ftp
 
-- hosts: gpucluster
+- name: Configure GPU cluster hosts
+  hosts: gpucluster
   become: true
   ignore_errors: true
   gather_facts: true
@@ -92,7 +99,8 @@
     - snakemake
     - ftp
 
-- hosts: ipaserver
+- name: Configure FreeIPA server hosts
+  hosts: ipaserver
   become: true
   ignore_errors: true
   gather_facts: true
@@ -105,7 +113,8 @@
     - ipaserver
     - ipaserver_settings
 
-- hosts: ipaclients
+- name: Configure FreeIPA client hosts
+  hosts: ipaclients
   become: true
   gather_facts: true
   environment: "{{ proxy_env | default({}) }}"
@@ -116,7 +125,8 @@
     - role: ipaclient_postinstall
     - role: subidmap
 
-- hosts: nfs_clients
+- name: Configure NFS clients
+  hosts: nfs_clients
   become: true
   ignore_errors: true
   gather_facts: true
@@ -124,12 +134,14 @@
   roles:
     - nfs_client
 
-- hosts: dns_roundrobin
+- name: Configure SSH host keys for round-robin DNS
+  hosts: dns_roundrobin
   environment: "{{ proxy_env | default({}) }}"
   roles:
     - ssh_hostkey
 
-- hosts: server, infra, origin
+- name: Configure systemd-based Telegraf monitoring
+  hosts: server, infra, origin
   become: true
   gather_facts: true
   environment: "{{ proxy_env | default({}) }}"

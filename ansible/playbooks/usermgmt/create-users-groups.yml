@@ -1,7 +1,8 @@
 ---
-- hosts: localhost
+- name: Load user and group declarations
+  hosts: localhost
   gather_facts: false
-  vars:
+  # Optional inputs can be supplied as extra vars.
   # userglob: ../../../../IKIM-config/ansible/userdata/users/*.yml
   # groupglob: ../../../../IKIM-config/ansible/userdata/groups/*.yml
   tasks:
@@ -17,7 +18,8 @@
   tags: usermgmt-load
 
 # FIXME: We run this locally via ipa_host_override for now. Needs cleanup.
-- hosts: "{{ ipa_host_override | default('managed_cluster') }}"
+- name: Create FreeIPA users and groups
+  hosts: "{{ ipa_host_override | default('managed_cluster') }}"
   run_once: true
   gather_facts: false
   vars:
@@ -34,7 +36,8 @@
       loop: "{{ hostvars['localhost']['groupdata'] | default({}) | dict2items }}"
   tags: usermgmt-ipa
 
-- hosts: bastion_hosts
+- name: Provision bastion users
+  hosts: bastion_hosts
   gather_facts: false
   tasks:
     - name: Create users
@@ -42,7 +45,8 @@
       loop: "{{ hostvars['localhost']['userdata'] | default({}) | dict2items }}"
   tags: usermgmt-bastion
 
-- hosts: nfs_server_homedirs
+- name: Create NFS home directories
+  hosts: nfs_server_homedirs
   gather_facts: false
   tasks:
     - name: Create users
@@ -50,7 +54,8 @@
       loop: "{{ hostvars['localhost']['userdata'] | default({}) | dict2items }}"
   tags: usermgmt-nfs
 
-- hosts: nfs_server_groupdirs
+- name: Create NFS group directories
+  hosts: nfs_server_groupdirs
   gather_facts: false
   tasks:
     - name: Create groups
@@ -58,7 +63,8 @@
       loop: "{{ hostvars['localhost']['groupdata'] | default({}) | dict2items }}"
   tags: usermgmt-nfs
 
-- hosts: "{{ slurm_user_facing_override | default('slurm_user_facing') }}"
+- name: Create Slurm user associations
+  hosts: "{{ slurm_user_facing_override | default('slurm_user_facing') }}"
   run_once: true
   gather_facts: false
   vars:

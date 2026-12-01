@@ -1,5 +1,6 @@
 ---
-- hosts: slurm
+- name: Configure Slurm and MUNGE
+  hosts: slurm
   environment: "{{ proxy_env | default({}) }}"
   roles:
     - role: munge

@@ -1,5 +1,6 @@
 ---
-- hosts: rke2_cluster
+- name: Uninstall RKE2 on cluster nodes
+  hosts: rke2_cluster
   gather_facts: false
   become: true
   tasks:

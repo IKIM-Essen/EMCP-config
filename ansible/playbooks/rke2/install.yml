@@ -1,6 +1,7 @@
 ---
 # Prepare the hosts.
-- hosts: rke2_cluster
+- name: Prepare RKE2 cluster nodes
+  hosts: rke2_cluster
   environment: "{{ proxy_env | default({}) }}"
   roles:
     - ipvs
@@ -8,21 +9,24 @@
     - rke2_prep
 
 # Execute the upstream roles.
-- hosts: rke2_servers
+- name: Install RKE2 server nodes
+  hosts: rke2_servers
   serial: 1
   become: true
   environment: "{{ proxy_env | default({}) }}"
   roles:
     - role: rke2_server
 
-- hosts: rke2_agents
+- name: Install RKE2 agent nodes
+  hosts: rke2_agents
   serial: 3
   become: true
   environment: "{{ proxy_env | default({}) }}"
   roles:
     - role: rke2_agent
 
-- hosts: rke2_servers
+- name: Apply RKE2 cluster manifests
+  hosts: rke2_servers
   gather_facts: false
   become: true
   environment: "{{ proxy_env | default({}) }}"
