@@ -1,9 +1,17 @@
 ---
 roles:
-  - nvidia.nvidia_driver
-  - nvidia.nvidia_docker
+  # Keep the Galaxy role names while fetching the reviewed release commits.
+  - name: nvidia.nvidia_driver
+    src: https://github.com/NVIDIA/ansible-role-nvidia-driver.git
+    scm: git
+    version: ae9074134e826854a45f5e9483456021df35e232 # v2.4.0
+  - name: nvidia.nvidia_docker
+    src: https://github.com/NVIDIA/ansible-role-nvidia-docker.git
+    scm: git
+    version: c5cb5cbfec7739f4ac2c0a4c9737202662e2ea04 # v1.2.4
 
 collections:
+  - ansible.utils
   - community.general
   - freeipa.ansible_freeipa
   - community.docker
