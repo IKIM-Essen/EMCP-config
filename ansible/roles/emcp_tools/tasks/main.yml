@@ -1,7 +1,17 @@
 ---
-- name: Install "emcp-tools" Rust package
+- name: Install the Rust 2024 build toolchain
+  ansible.builtin.apt:
+    name:
+      - cargo-1.85
+      - rustc-1.85
+      - libc6-dev
+    state: present
+
+- name: Install the pinned emcp-tools crate
   community.general.cargo:
     name: emcp-tools
     version: "0.1.2"
-
-# TODO add a cron job to run 'emcp-tools cleanup-stale-data --dir /local/work --age 7d'
+    executable: /usr/bin/cargo-1.85
+    locked: true
+  environment:
+    RUSTC: /usr/bin/rustc-1.85
