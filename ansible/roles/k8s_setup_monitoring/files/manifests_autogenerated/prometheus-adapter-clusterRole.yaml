@@ -1,4 +1,3 @@
----
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -10,14 +9,14 @@ metadata:
   name: prometheus-adapter
   namespace: monitoring
 rules:
-  - apiGroups:
-      - ""
-    resources:
-      - nodes
-      - namespaces
-      - pods
-      - services
-    verbs:
-      - get
-      - list
-      - watch
+- apiGroups:
+  - ""
+  resources:
+  - nodes
+  - namespaces
+  - pods
+  - services
+  verbs:
+  - get
+  - list
+  - watch

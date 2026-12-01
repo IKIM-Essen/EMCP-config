@@ -1,4 +1,3 @@
----
 apiVersion: monitoring.coreos.com/v1
 kind: Prometheus
 metadata:
@@ -16,10 +15,10 @@ spec:
     name: additional-scrape-configs
   alerting:
     alertmanagers:
-      - apiVersion: v2
-        name: alertmanager-main
-        namespace: monitoring
-        port: web
+    - apiVersion: v2
+      name: alertmanager-main
+      namespace: monitoring
+      port: web
   enableFeatures: []
   externalLabels: {}
   image: quay.io/prometheus/prometheus:v2.33.3
@@ -56,7 +55,7 @@ spec:
       kind: PersistentVolumeClaim
       spec:
         accessModes:
-          - ReadWriteOnce
+        - ReadWriteOnce
         resources:
           requests:
             storage: 500Gi

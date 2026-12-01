@@ -1,4 +1,3 @@
----
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -14,6 +13,6 @@ roleRef:
   kind: ClusterRole
   name: blackbox-exporter
 subjects:
-  - kind: ServiceAccount
-    name: blackbox-exporter
-    namespace: monitoring
+- kind: ServiceAccount
+  name: blackbox-exporter
+  namespace: monitoring

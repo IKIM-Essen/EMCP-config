@@ -14,7 +14,7 @@
   register: update_reboot_required_file
   ansible.builtin.stat:
     path: /var/run/reboot-required
-    get_md5: false
+    get_checksum: false
 
 - name: Reboot the Debian or Ubuntu server
   ansible.builtin.reboot:
